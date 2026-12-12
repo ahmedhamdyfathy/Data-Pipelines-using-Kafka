@@ -1,18 +1,20 @@
 """
 Streaming data consumer
 """
+import os
 from datetime import datetime
 from kafka import KafkaConsumer
 import mysql.connector
 
 TOPIC='toll'
-DATABASE = 'tolldata'
-USERNAME = 'root'
-PASSWORD = 'Mjk1OTYtZW5nYWht'
+DATABASE = os.getenv('MYSQL_DATABASE', 'tolldata')
+USERNAME = os.getenv('MYSQL_USER', 'root')
+PASSWORD = os.environ['MYSQL_PASSWORD']  # set this in your shell, never in code
+HOST = os.getenv('MYSQL_HOST', 'localhost')
 
 print("Connecting to the database")
 try:
-    connection = mysql.connector.connect(host='localhost', database=DATABASE, user=USERNAME, password=PASSWORD)
+    connection = mysql.connector.connect(host=HOST, database=DATABASE, user=USERNAME, password=PASSWORD)
 except Exception:
     print("Could not connect to database. Please check credentials")
 else:
